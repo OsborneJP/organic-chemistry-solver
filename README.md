@@ -90,7 +90,7 @@ conda --version
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/organic-chemistry-solver.git
+git clone https://github.com/OsborneJP/organic-chemistry-solver.git
 cd organic-chemistry-solver
 ```
 
