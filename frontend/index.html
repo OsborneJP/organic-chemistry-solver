@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Organic Chemistry Problem Solver</title>
+        <link rel="stylesheet" href="/orgchem/static/style.css">
+        <!-- ChemDoodle Web Components -->
+        <link rel="stylesheet" href="/orgchem/static/chemdoodle/ChemDoodleWeb-11.0.0/install/ChemDoodleWeb.css">
+        <script src="/orgchem/static/chemdoodle/ChemDoodleWeb-11.0.0/install/ChemDoodleWeb.js"></script>
+    </head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧪 Organic Chemistry Problem Solver</h1>
+            <p>Practice 300-level organic chemistry problems</p>
+        </header>
+
+        <main>
+            <section class="controls">
+                <div class="control-group">
+                    <label for="topicSelect">Reaction Type:</label>
+                    <select id="topicSelect" class="topic-select">
+                        <option value="">Loading...</option>
+                    </select>
+                </div>
+                <button id="newProblemBtn" class="btn btn-primary">Get New Problem</button>
+            </section>
+
+            <section id="problemSection" class="problem-section" style="display: none;">
+                <div class="problem-card">
+                    <h2>Problem</h2>
+                    <p id="questionText" class="question"></p>
+                    
+                    <div class="molecule-display">
+                        <h3>Reactant</h3>
+                        <img id="reactantImage" src="" alt="Reactant structure">
+                        <p id="reactantSmiles" class="smiles-text"></p>
+                    </div>
+
+                    <div class="reaction-conditions">
+                        <p><strong>Reagents:</strong> <span id="reagents"></span></p>
+                        <p><strong>Conditions:</strong> <span id="conditions"></span></p>
+                    </div>
+                </div>
+
+                <div class="answer-section">
+                    <h3>Your Answer</h3>
+                    
+                    <div class="input-tabs">
+                        <button id="drawTab" class="tab-btn active">Draw Structure</button>
+                        <button id="smilesTab" class="tab-btn">Enter SMILES</button>
+                    </div>
+                    
+                    <!-- Drawing Interface -->
+                    <div id="drawingInterface" class="input-method">
+                        <p class="help-text">Draw your molecule structure below (local Ketcher editor):</p>
+                        <iframe id="ketcher-iframe" src="/orgchem/static/ketcher/standalone/index.html" frameborder="0"></iframe>
+                        <div class="drawing-controls">
+                            <button id="clearBtn" class="btn btn-secondary">Clear</button>
+                            <button id="getSmilesBtn" class="btn btn-secondary">Get SMILES</button>
+                        </div>
+                        <div id="generatedSmiles" class="generated-smiles" style="display: none;">
+                            <strong>Generated SMILES:</strong> <span id="smilesDisplay"></span>
+                        </div>
+                    </div>
+                    
+                    <!-- SMILES Input (Alternative) -->
+                    <div id="smilesInterface" class="input-method" style="display: none;">
+                        <p class="help-text">Enter the product as a SMILES string:</p>
+                        <input type="text" id="answerInput" class="smiles-input" 
+                               placeholder="e.g., CCCCO for 1-butanol">
+                        <button id="validateBtn" class="btn btn-secondary">Validate SMILES</button>
+                        <div id="validationPreview" class="validation-preview" style="display: none;">
+                            <h4>Your molecule:</h4>
+                            <img id="previewImage" src="" alt="Preview">
+                        </div>
+                    </div>
+                    
+                    <button id="submitBtn" class="btn btn-success">Submit Answer</button>
+                </div>
+            </section>
+
+            <section id="resultSection" class="result-section" style="display: none;">
+                <div id="resultCard" class="result-card">
+                    <h2 id="resultTitle"></h2>
+                    <p id="resultMessage" class="result-message"></p>
+                    
+                    <div id="reactionScheme" class="reaction-scheme" style="display: none;">
+                        <h3>The Reaction:</h3>
+                        <div class="reaction-display">
+                            <div class="reaction-part">
+                                <h4>Starting Material</h4>
+                                <img id="reactionReactantImg" src="" alt="Reactant">
+                            </div>
+                            <div class="reaction-arrow">
+                                <div class="arrow-conditions">
+                                    <div id="reactionReagents"></div>
+                                    <div id="reactionConditions"></div>
+                                </div>
+                                <div class="arrow">→</div>
+                            </div>
+                            <div class="reaction-part">
+                                <h4>Product</h4>
+                                <img id="reactionProductImg" src="" alt="Product">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison">
+                        <div class="molecule-compare">
+                            <h4>Your Answer</h4>
+                            <img id="studentAnswerImg" src="" alt="Student answer">
+                            <div class="viewer-3d">
+                                <canvas id="student3DViewer"></canvas>
+                                <p class="viewer-hint">Click and drag to rotate • Scroll to zoom</p>
+                            </div>
+                        </div>
+                        <div class="molecule-compare">
+                            <h4>Correct Answer</h4>
+                            <img id="correctAnswerImg" src="" alt="Correct answer">
+                            <div class="viewer-3d">
+                                <canvas id="correct3DViewer"></canvas>
+                                <p class="viewer-hint">Click and drag to rotate • Scroll to zoom</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="explanation" class="explanation"></div>
+                    
+                    <!-- Mechanism Display -->
+                    <div id="mechanismDisplay" class="mechanism-display" style="display: none;">
+                        <!-- Mechanism will be inserted here by JavaScript -->
+                    </div>
+                    
+                    <div id="hints" class="hints"></div>
+
+                    <button id="nextProblemBtn" class="btn btn-primary">Next Problem</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by RDKit and FastAPI | Spring 2027</p>
+        </footer>
+    </div>
+
+        <script src="/orgchem/static/mechanisms.js"></script>
+        <script src="/orgchem/static/mechanisms-chemdoodle.js"></script>
+        <script src="/orgchem/static/app.js"></script>
+    </body>
+</html>
+

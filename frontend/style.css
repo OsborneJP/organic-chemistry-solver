@@ -1,0 +1,614 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(to right, #000000 0%, #EEB412 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+main {
+    padding: 30px;
+}
+
+.controls {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 250px;
+}
+
+.control-group label {
+    font-weight: 600;
+    color: #667eea;
+    font-size: 0.95em;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-success {
+    background: #10b981;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #059669;
+}
+
+.btn-secondary {
+    background: #6b7280;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #4b5563;
+}
+
+.topic-select {
+    padding: 12px 15px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1em;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+.topic-select:hover {
+    border-color: #667eea;
+}
+
+.topic-select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.problem-card {
+    background: #f9fafb;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.problem-card h2 {
+    color: #667eea;
+    margin-bottom: 15px;
+}
+
+.question {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.molecule-display {
+    text-align: center;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.molecule-display img {
+    max-width: 100%;
+    height: auto;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.smiles-text {
+    margin-top: 10px;
+    font-family: 'Courier New', monospace;
+    color: #6b7280;
+}
+
+.reaction-conditions {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.reaction-conditions p {
+    margin: 5px 0;
+}
+
+.answer-section {
+    background: #f9fafb;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.answer-section h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+}
+
+.input-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    color: #6b7280;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.3s;
+}
+
+.tab-btn:hover {
+    color: #667eea;
+}
+
+.tab-btn.active {
+    color: #667eea;
+    border-bottom-color: #667eea;
+}
+
+.input-method {
+    margin-bottom: 20px;
+}
+
+#ketcher-iframe {
+    width: 100%;
+    height: 500px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background: white;
+}
+
+.drawing-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.generated-smiles {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+    font-family: 'Courier New', monospace;
+}
+
+.help-text {
+    color: #6b7280;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+}
+
+.smiles-input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1em;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-family: 'Courier New', monospace;
+}
+
+.smiles-input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.validation-preview {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.validation-preview img {
+    max-width: 300px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.result-card {
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.result-card.correct {
+    background: #d1fae5;
+    border: 3px solid #10b981;
+}
+
+.result-card.incorrect {
+    background: #fee2e2;
+    border: 3px solid #ef4444;
+}
+
+.result-card h2 {
+    font-size: 2em;
+    margin-bottom: 15px;
+}
+
+.result-message {
+    font-size: 1.2em;
+    margin-bottom: 25px;
+}
+
+.reaction-scheme {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin: 25px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.reaction-scheme h3 {
+    color: #667eea;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.reaction-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.reaction-part {
+    flex: 1;
+    min-width: 200px;
+    max-width: 300px;
+    text-align: center;
+}
+
+.reaction-part h4 {
+    color: #4b5563;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+}
+
+.reaction-part img {
+    width: 100%;
+    height: auto;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px;
+    background: white;
+}
+
+.reaction-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    min-width: 120px;
+}
+
+.arrow-conditions {
+    text-align: center;
+    font-size: 0.85em;
+    color: #4b5563;
+    font-weight: 500;
+}
+
+.arrow-conditions > div {
+    margin: 2px 0;
+}
+
+.arrow {
+    font-size: 3em;
+    color: #667eea;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.comparison {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.molecule-compare {
+    flex: 1;
+    min-width: 250px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.molecule-compare img {
+    max-width: 100%;
+    height: auto;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.explanation, .hints {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.explanation h4, .hints h4 {
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+.hints ul {
+    margin-left: 20px;
+}
+
+.hints li {
+    margin: 8px 0;
+}
+
+/* Mechanism Display */
+.mechanism-display {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin: 25px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-left: 4px solid #667eea;
+}
+
+.mechanism-display h4 {
+    color: #667eea;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.mechanism-diagram {
+    background: #f9fafb;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.mechanism-diagram svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.mechanism-diagram text {
+    user-select: none;
+}
+
+/* RDKit-based mechanism display */
+.mechanism-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin: 20px 0;
+}
+
+.mechanism-step {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.mechanism-step h5 {
+    color: #4b5563;
+    margin-bottom: 15px;
+    font-size: 0.95em;
+}
+
+.mechanism-structures {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.mechanism-structure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 180px;
+}
+
+.mechanism-structure img {
+    width: 220px;
+    height: 220px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    background: white;
+    padding: 5px;
+}
+
+.structure-label {
+    margin-top: 8px;
+    font-weight: 600;
+    color: #667eea;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+.mechanism-arrow {
+    display: flex;
+    align-items: center;
+}
+
+.step-arrow {
+    text-align: center;
+    font-size: 2.5em;
+    color: #667eea;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.mechanism-annotations {
+    background: #f0f4ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border-left: 4px solid #667eea;
+}
+
+.mechanism-annotations p {
+    margin: 8px 0;
+    font-size: 0.9em;
+    color: #374151;
+}
+
+/* 3D Molecule Viewers */
+.viewer-3d {
+    margin-top: 15px;
+    background: #f9fafb;
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid #e5e7eb;
+    display: none; /* Hidden until we can add SMILES parsing */
+}
+
+.viewer-3d canvas {
+    width: 100% !important;
+    max-width: 300px;
+    height: 300px !important;
+    display: block;
+    margin: 0 auto;
+    border-radius: 4px;
+    background: white;
+}
+
+.viewer-hint {
+    text-align: center;
+    font-size: 11px;
+    color: #6b7280;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+footer {
+    background: #1f2937;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+}
+
+@media (max-width: 768px) {
+    .container {
+        border-radius: 0;
+    }
+    
+    header h1 {
+        font-size: 1.8em;
+    }
+    
+    .controls {
+        flex-direction: column;
+    }
+    
+    .topic-select {
+        max-width: 100%;
+    }
+    
+    .comparison {
+        flex-direction: column;
+    }
+    
+    .reaction-display {
+        flex-direction: column;
+    }
+    
+    .reaction-arrow {
+        transform: rotate(90deg);
+        margin: 20px 0;
+    }
+    
+    #ketcher-iframe {
+        height: 400px;
+    }
+    
+    .input-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .tab-btn {
+        flex: 1;
+        min-width: 120px;
+    }
+}
+

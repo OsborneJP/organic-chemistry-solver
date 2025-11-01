@@ -1,0 +1,16 @@
+[Unit]
+Description=Organic Chemistry Problem Solver
+After=network.target
+
+[Service]
+Type=simple
+User=YOUR_USERNAME
+WorkingDirectory=/home/YOUR_USERNAME/anaconda3/organic/backend
+Environment="PATH=/home/YOUR_USERNAME/anaconda3/envs/orgchem/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart=/home/YOUR_USERNAME/anaconda3/envs/orgchem/bin/python -m uvicorn app:app --host 127.0.0.1 --port 7000
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+
